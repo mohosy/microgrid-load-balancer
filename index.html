@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microgrid Load Balancer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Microgrid Load Balancer</h1>
+      <p>Operate a mixed renewable grid, battery storage, and demand response under volatility.</p>
+
+      <label>
+        District Load Base (MW)
+        <input id="baseLoad" type="range" min="40" max="320" value="140" />
+        <span id="baseLoadValue" class="value"></span>
+      </label>
+
+      <label>
+        Solar Capacity (MW)
+        <input id="solarCap" type="range" min="20" max="300" value="120" />
+        <span id="solarCapValue" class="value"></span>
+      </label>
+
+      <label>
+        Wind Capacity (MW)
+        <input id="windCap" type="range" min="20" max="300" value="95" />
+        <span id="windCapValue" class="value"></span>
+      </label>
+
+      <label>
+        Battery Capacity (MWh)
+        <input id="batteryCap" type="range" min="60" max="700" value="280" />
+        <span id="batteryCapValue" class="value"></span>
+      </label>
+
+      <label>
+        Dispatch Strategy
+        <select id="mode">
+          <option value="predictive">Predictive reserve</option>
+          <option value="greedy">Greedy immediate</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button id="pause">Pause</button>
+        <button id="spike">Demand Spike</button>
+        <button id="reset">Reset Day</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="dash">
+      <canvas id="chart"></canvas>
+      <canvas id="soc"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
